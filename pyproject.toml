@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nice-media-converter"
+version = "0.2.0"
+description = "Videos ordnerweise verlustarm komprimieren und umwandeln (MKV, MP4, WebM; AV1, HEVC, VP9, H.264) mit Live-Anzeige im Strata-Design"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["ffmpeg", "av1", "hevc", "webm", "mkv", "mp4", "video", "compression", "cli", "tui"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video :: Conversion",
+]
+# Nur die Anzeige braucht Pakete; der Kern läuft mit der Standardbibliothek und ffmpeg.
+# Obergrenzen schützen vor Brüchen durch künftige Hauptversionen.
+dependencies = ["rich>=13,<16", "textual>=0.80,<9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/Willroy994/Nice_Media_Converter"
+
+[project.scripts]
+nmc = "nice_media_converter.cli:main"
+nice-media-converter = "nice_media_converter.cli:main"
+
+[tool.setuptools]
+packages = ["nice_media_converter", "nice_media_converter.ui"]
+
+[tool.setuptools.package-data]
+"nice_media_converter.ui" = ["LICENSE-STRATA"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
