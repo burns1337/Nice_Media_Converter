@@ -281,6 +281,8 @@ nur Standardbibliothek), `dashboard.py` (die Ansichten), `cli.py` (Befehl `nmc`)
 
 `nmc --credits` zeigt dasselbe im Terminal.
 
+Entstehung: Nice Media Converter ist mit Claude Code von Anthropic entstanden: Code, Tests und Doku wurden gemeinsam mit Claude geschrieben, Idee, Anforderungen und Prüfung kamen von mir.
+
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE). Herkunft übernommener Teile und Hinweise zu Lizenzen und Patenten: [NOTICE.md](NOTICE.md).
